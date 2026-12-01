@@ -78,12 +78,25 @@ double lireNote(std::string_view invite)
         if (!valide) {
             std::cout << " Saisie invalide : entrez un nombre (ex. 12.5 ou 12,5).\n";
         } else if (!estNoteValide(note)) {
-            std::cout << " La note doit être comprise entre " << noteMin << " et " << noteMax << ".\n";
+            std::cout << " La note doit être comprise entre " << noteMin << " et " << noteMax
+                      << ".\n";
         } else {
             return note;
         }
     }
     return noteMin;
+}
+std::string lireTexteNonVide(std::string_view invite)
+{
+    while (std::cin) {
+        std::string ligne = lireLigne(invite);
+        if (ligne.find_first_not_of(" \t") != std::string::npos) {
+            return ligne;
+        }
+        std::cout << " Ce champ est obligatoire.\n";
+    }
+    return {};
+    // fin d'entrée : le constructeur appelant lèvera une exception
 }
 
 } // namespace uin

@@ -17,11 +17,16 @@ std::string_view libelle(Mention mention)
 {
     using enum Mention;
     switch (mention) {
-    case Ajourne:   return "Ajourné";
-    case Passable:  return "Passable";
-    case AssezBien: return "Assez bien";
-    case Bien:      return "Bien";
-    case TresBien:  return "Très bien";
+    case Ajourne:
+        return "Ajourné";
+    case Passable:
+        return "Passable";
+    case AssezBien:
+        return "Assez bien";
+    case Bien:
+        return "Bien";
+    case TresBien:
+        return "Très bien";
     }
     return "Inconnue";
 }
