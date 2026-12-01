@@ -76,24 +76,44 @@ Exemple de session (le coefficient 18 est refusé, car il doit être compris ent
 ```
 UIN-Campus 0.1.0 — Relevé d'un étudiant
 
-Nom de l'étudiant : Mohamed
-Nombre d'UE (1 à 30) : 2
- Note de l'UE 1 : 17
- Coefficient de l'UE 1 : 18
- La valeur doit être comprise entre 1 et 10.
- Coefficient de l'UE 1 : 2
- Note de l'UE 2 : 16
- Coefficient de l'UE 2 : 2
+Matricule : INF 2504070
+Nom : Mohamed  Almoctar
+Prénom : Mamarou Sadou
+Nombre d'UE (1 à 30) : 3
 
---------------------------------------------
-Étudiant                             Mohamed
-Moyenne pondérée                       16.50
-Moyenne simple                         16.50
-Note min / max                 16.00 / 17.00
-Écart-type                              0.50
-UE validées                            2 / 2
-Mention                            Très bien
---------------------------------------------
+UE 1
+ Code : 1234
+ Intitulé : POO
+ Crédits (1 à 30) : 1
+ Coefficient (1 à 10) : 1
+ Note : 13
+
+UE 2
+ Code : 166
+ Intitulé : C++
+ Crédits (1 à 30) : 2
+ Coefficient (1 à 10) : 20
+ La valeur doit être comprise entre 1 et 10.
+ Coefficient (1 à 10) : 2
+ Note : 13
+
+UE 3
+ Code : 678
+ Intitulé : reseaux
+ Crédits (1 à 30) : 1
+ Coefficient (1 à 10) : 1
+ Note : 9
+
+========================================================================
+Relevé de notes — Mamarou Sadou Mohamed  Almoctar (INF 2504070)
+========================================================================
+Code     Intitulé                        Coef  Crédits   Note Statut
+------------------------------------------------------------------------
+1234     POO                                1        1  13.00 Validée
+166      C++                                2        2  13.00 Validée
+678      reseaux                            1        1   9.00 Non validée
+------------------------------------------------------------------------
+Moyenne : 12.00  Crédits : 3 / 4 Mention : Assez bien
 ```
 
 La commande `--version` affiche les informations de construction (le compilateur et la configuration dépendent de ta machine) :
