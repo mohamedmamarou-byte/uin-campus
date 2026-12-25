@@ -15,5 +15,6 @@
 #include "uincampus/promotion.hpp"
 #include "uincampus/regles.hpp"
 #include "uincampus/saisie.hpp"
+#include "uincampus/semestre.hpp"
 #include "uincampus/ue.hpp"
 #include "uincampus/version.hpp"
