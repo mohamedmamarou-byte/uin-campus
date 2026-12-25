@@ -35,7 +35,7 @@ public:
     /// @throws std::invalid_argument si l'identité est invalide
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string& matricule() const { return identite_.matricule.texte(); }
+    [[nodiscard]] const Matricule& matricule() const { return identite_.matricule; }
     [[nodiscard]] const std::string& nom() const { return identite_.nom; }
     [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
     [[nodiscard]] std::string nomComplet() const;
@@ -44,6 +44,10 @@ public:
     void enregistrerResultat(UE ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
+    /// Résultat dont la note est la plus haute (le premier en cas d'égalité).
+    /// @pre aDesResultats()
+    [[nodiscard]] const ResultatUE& meilleurResultat() const;
+
     [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }
 
     /// @pre aDesResultats()
