@@ -12,7 +12,10 @@ add_library(uincampus_core
     ue.cpp
     etudiant.cpp
     matricule.cpp
-    promotion.cpp)
+    promotion.cpp
+    personne.cpp
+    enseignant.cpp
+    administratif.cpp)
 
 add_library(uin::core ALIAS uincampus_core)
 

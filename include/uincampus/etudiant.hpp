@@ -2,6 +2,7 @@
 
 #include "uincampus/matricule.hpp"
 #include "uincampus/note.hpp"
+#include "uincampus/personne.hpp"
 #include "uincampus/regles.hpp"
 #include "uincampus/ue.hpp"
 
@@ -26,7 +27,7 @@ struct ResultatUE {
 
 /// Étudiant inscrit à l'UIN.
 /// Invariants : matricule, nom et prénom non vides ; au plus un résultat par code d'UE.
-class Etudiant {
+class Etudiant : public Personne {
 public:
     /// @throws std::invalid_argument si le matricule, le nom ou le prénom est vide
     explicit Etudiant(Identite identite);
@@ -35,10 +36,8 @@ public:
     /// @throws std::invalid_argument si l'identité est invalide
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const Matricule& matricule() const { return identite_.matricule; }
-    [[nodiscard]] const std::string& nom() const { return identite_.nom; }
-    [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
-    [[nodiscard]] std::string nomComplet() const;
+    [[nodiscard]] const Matricule& matricule() const { return matricule_; }
+    // nom(), prenom(), nomComplet() : hérités de Personne
 
     /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
     void enregistrerResultat(UE ue, Note note);
@@ -58,7 +57,7 @@ public:
     [[nodiscard]] Mention mention() const;
 
 private:
-    Identite identite_;
+    Matricule matricule_;
     std::vector<ResultatUE> resultats_;
 };
 } // namespace uin

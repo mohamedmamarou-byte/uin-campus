@@ -19,12 +19,11 @@ void Etudiant::enregistrerResultat(UE ue, Note note)
     resultats_.push_back(ResultatUE{.ue = std::move(ue), .note = note});
 }
 
-Etudiant::Etudiant(Identite identite) : identite_{std::move(identite)}
+Etudiant::Etudiant(Identite identite)
+    : Personne{EtatCivil{.nom = std::move(identite.nom), .prenom = std::move(identite.prenom)}},
+      matricule_{std::move(identite.matricule)}
 {
-    if (identite_.nom.empty() || identite_.prenom.empty()) {
-        throw std::invalid_argument(std::format(
-            "Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule));
-    }
+    // la validation du nom et du prénom est faite par Personne
 }
 
 Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats)
@@ -33,11 +32,6 @@ Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultat
     for (const auto& [ue, note] : resultats) {
         enregistrerResultat(ue, note); // préserve l'invariant « un résultat par UE »
     }
-}
-
-std::string Etudiant::nomComplet() const
-{
-    return std::format("{} {}", identite_.prenom, identite_.nom);
 }
 
 double Etudiant::moyenne() const
