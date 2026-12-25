@@ -39,7 +39,8 @@ public:
     [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
     [[nodiscard]] std::string nomComplet() const;
 
-    void enregistrerResultat(const UE& ue, Note note);
+    /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
+    void enregistrerResultat(UE ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
     [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }

@@ -7,6 +7,8 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <utility>
+#include <vector>
 
 namespace {
 
@@ -77,6 +79,18 @@ void afficherReleve(const uin::Etudiant& etudiant)
     return uin::UE{std::move(code), std::move(intitule), credits, static_cast<double>(coefficient)};
 }
 
+void afficherClassement(const uin::Promotion& promotion)
+{
+    std::println("\n{:=<64}", "");
+    std::println("Classement — {} ({} étudiant(s))", promotion.nom(), promotion.effectif());
+    std::println("{:=<64}", "");
+    int rang{1};
+    for (const uin::Etudiant* e : promotion.classement()) {
+        std::println("{:>3}. {:<32} {:>6.2f} {}", rang++, e->nomComplet(),
+                     uin::arrondir(e->moyenne()), uin::libelle(e->mention()));
+    }
+}
+
 } // namespace
 
 int main(int argc, char* argv[])
@@ -91,23 +105,44 @@ int main(int argc, char* argv[])
     }
 
     try {
-        std::println("UIN-Campus {} — Relevé d'un étudiant\n", uin::version());
+        std::println("UIN-Campus {} — Saisie d'une promotion\n", uin::version());
 
-        // Dans une liste entre accolades, les initialiseurs sont évalués dans l'ordre :
-        // les questions sont posées de haut en bas.
-        uin::Etudiant etudiant{{
-            .matricule = uin::lireTexteNonVide("Matricule : "),
-            .nom = uin::lireTexteNonVide("Nom : "),
-            .prenom = uin::lireTexteNonVide("Prénom : "),
-        }};
+        uin::Promotion promotion{uin::lireTexteNonVide("Nom de la promotion : ")};
 
-        const int nbUE = uin::lireEntier("Nombre d'UE (1 à 30) : ", 1, 30);
+        // 1. Les UE du semestre, saisies une seule fois
+        const int nbUE = uin::lireEntier("Nombre d'UE du semestre (1 à 30) : ", 1, 30);
+        std::vector<uin::UE> ues;
+        ues.reserve(static_cast<std::size_t>(nbUE));
         for (int i{1}; i <= nbUE; ++i) {
-            const uin::UE ue = saisirUE(i);
-            etudiant.enregistrerResultat(ue, uin::Note{uin::lireNote(" Note : ")});
+            ues.push_back(saisirUE(i)); // temporaire : déplacé dans le vecteur
         }
 
-        afficherReleve(etudiant);
+        // 2. Les étudiants et leurs notes
+        const int nbEtudiants = uin::lireEntier("\nNombre d'étudiants (1 à 100) : ", 1, 100);
+        for (int i{1}; i <= nbEtudiants; ++i) {
+            std::println("\nÉtudiant {}", i);
+            uin::Etudiant etudiant{{
+                .matricule = uin::lireTexteNonVide(" Matricule : "),
+                .nom = uin::lireTexteNonVide(" Nom : "),
+                .prenom = uin::lireTexteNonVide("  Prénom : "),
+            }};
+            for (const uin::UE& ue : ues) {
+                const double note = uin::lireNote(std::format("     Note en {} : ", ue.code()));
+                etudiant.enregistrerResultat(ue, uin::Note{note}); // ue nommée : copiée
+            }
+
+            try {
+                promotion.inscrire(std::move(etudiant)); // transfert dans la promotion
+            } catch (const std::invalid_argument& e) {
+                std::println(stderr, " {} — étudiant ignoré", e.what());
+            }
+        }
+
+        // 3. Relevés individuels et classement
+        for (const uin::Etudiant& e : promotion.etudiants()) {
+            afficherReleve(e);
+        }
+        afficherClassement(promotion);
     } catch (const std::exception& e) {
         std::println(stderr, "Erreur : {}", e.what());
         return EXIT_FAILURE;
