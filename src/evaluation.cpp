@@ -53,8 +53,8 @@ ControleContinuEtExamen::ControleContinuEtExamen(double poidsControleContinu)
 
 std::string ControleContinuEtExamen::description() const
 {
-    return std::format("Contrôle continu {:.0f} % + examen {:.0f} %", 100.0 * poidsControleContinu_,
-                       100.0 * (1.0 - poidsControleContinu_));
+    return std::format("Contrôle continu {:.0f} % + examen {:.0f} %",
+                       100.0 * poidsControleContinu_, 100.0 * (1.0 - poidsControleContinu_));
 }
 
 std::unique_ptr<ModeEvaluation> ControleContinuEtExamen::cloner() const
@@ -105,6 +105,21 @@ double MoyenneDesDevoirs::calculer(std::span<const Note> epreuves) const
 std::string MoyenneDesDevoirs::libelle(std::size_t indice) const
 {
     return std::format("Devoir {}", indice + 1);
+}
+
+// ---------- Fabrique ----------
+
+std::unique_ptr<ModeEvaluation> creerModeEvaluation(const ParametresEvaluation& p)
+{
+    switch (p.type) {
+    case TypeEvaluation::ExamenSeul:
+        return std::make_unique<ExamenSeul>();
+    case TypeEvaluation::ControleContinuEtExamen:
+        return std::make_unique<ControleContinuEtExamen>(p.poidsControleContinu);
+    case TypeEvaluation::MoyenneDesDevoirs:
+        return std::make_unique<MoyenneDesDevoirs>(p.nombreDevoirs);
+    }
+    throw std::invalid_argument("Type d'évaluation inconnu");
 }
 
 } // namespace uin

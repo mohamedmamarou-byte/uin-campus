@@ -29,6 +29,18 @@ public:
     SaisieInterrompue() : ErreurUIN{"Saisie interrompue : fin de l'entrée"} {}
 };
 
+/// Un fichier de données est illisible, incohérent ou d'une version inconnue.
+class FormatInvalide final : public ErreurUIN {
+public:
+    using ErreurUIN::ErreurUIN;
+};
+
+/// Une opération sur un fichier a échoué (création, écriture, remplacement).
+class ErreurFichier final : public ErreurUIN {
+public:
+    using ErreurUIN::ErreurUIN;
+};
+
 static_assert(std::is_nothrow_copy_constructible_v<ConflitDonnees>);
 static_assert(std::is_nothrow_copy_constructible_v<SaisieInterrompue>);
 
