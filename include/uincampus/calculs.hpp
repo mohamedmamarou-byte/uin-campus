@@ -22,7 +22,8 @@ struct Statistiques {
 [[nodiscard]] double moyenne(std::span<const double> notes);
 
 /// Moyenne pondérée par les coefficients.
-/// @pre notes n'est pas vide, même taille que coefficients, somme des coefficients > 0
+/// @pre notes n'est pas vide, notes et coefficients ont la même taille,
+///      la somme des coefficients est strictement positive
 [[nodiscard]] double moyenne(std::span<const double> notes, std::span<const double> coefficients);
 
 /// Minimum, maximum, moyenne et écart-type.

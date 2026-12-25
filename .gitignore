@@ -1,18 +1,20 @@
 # Répertoires de construction
 build/
 cmake-build-*/
-out/
 
-# Fichiers générés
+# Outils
 compile_commands.json
+.cache/
+.vscode/
+.idea/
+
+# Fichiers objets et exécutables
 *.o
 *.obj
 *.a
-*.lib
-*.so
-*.dll
 *.exe
 
-# Caches des outils
-.cache/
-.idea/
+# Données produites pendant les tests (chapitre 20)
+*.csv
+b2info.json
+*.json.tmp

@@ -1,8 +1,18 @@
 #include "uincampus/ue.hpp"
+
 #include <format>
 #include <stdexcept>
 #include <utility>
+
 namespace uin {
+
+// Constructeur principal : inchangé (chapitre 7)
+
+UE::UE(std::string code, std::string intitule, int credits)
+    : UE(std::move(code), std::move(intitule), credits, static_cast<double>(credits))
+{
+}
+
 UE::UE(std::string code, std::string intitule, int credits, double coefficient)
     : code_{std::move(code)}, intitule_{std::move(intitule)}, credits_{credits},
       coefficient_{coefficient}
@@ -23,4 +33,5 @@ UE::UE(std::string code, std::string intitule, int credits, double coefficient)
             std::format("UE {} : coefficient invalide ({})", code_, coefficient_));
     }
 }
+
 } // namespace uin
