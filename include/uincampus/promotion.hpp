@@ -2,13 +2,15 @@
 
 #include "uincampus/etudiant.hpp"
 
+#include <cstddef>
 #include <string>
 #include <string_view>
 #include <vector>
 
 namespace uin {
-/// Ensemble des étudiants d'une promotion (ex. « B2 Informatique 2025-2026 »).
-/// Invariants : nom non vide ; matricules uniques.
+
+/// Ensemble des étudiants d'une promotion (ex. « B2 Informatique 2026-2027 »).
+/// Invariants : nom non vide ; matricules uniques ; effectif <= effectifMax.
 class Promotion {
 public:
     static constexpr std::size_t effectifMax = 200;
@@ -27,8 +29,9 @@ public:
     [[nodiscard]] const std::vector<Etudiant>& etudiants() const { return etudiants_; }
 
     /// Inscrit un étudiant (paramètre puits : passer un temporaire ou utiliser std::move).
-    /// @throws std::invalid_argument si le matricule est déjà inscrit
-    /// @throws std::length_error si l'effectif maximal est atteint
+    /// Garantie : forte.
+    /// @throws CapaciteAtteinte si l'effectif maximal est atteint
+    /// @throws ConflitDonnees si le matricule est déjà inscrit
     void inscrire(Etudiant etudiant);
 
     [[nodiscard]] bool estInscrit(std::string_view matricule) const;
@@ -38,6 +41,7 @@ public:
     [[nodiscard]] const Etudiant* chercher(std::string_view matricule) const;
 
     /// Retire l'étudiant de la promotion et le renvoie.
+    /// Garantie : forte.
     /// @throws std::out_of_range si le matricule est inconnu
     [[nodiscard]] Etudiant retirer(std::string_view matricule);
 

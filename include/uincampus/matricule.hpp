@@ -47,7 +47,9 @@ public:
     /// @param dernierNumero numéro déjà attribué (pour reprendre une numérotation)
     /// @throws std::invalid_argument si l'année ou le numéro sont invalides
     explicit Generateur(int annee, int dernierNumero = 0);
-    /// @throws std::length_error si tous les numéros de l'année sont épuisés
+
+    /// Garantie : forte.
+    /// @throws CapaciteAtteinte si tous les numéros de l'année sont épuisés
     [[nodiscard]] Matricule suivant();
 
     [[nodiscard]] int annee() const { return annee_; }

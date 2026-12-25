@@ -9,6 +9,7 @@
 #include <initializer_list>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace uin {
@@ -27,10 +28,11 @@ struct ResultatUE {
 };
 
 /// Étudiant inscrit à l'UIN.
-/// Invariants : matricule, nom et prénom non vides ; au plus un résultat par code d'UE.
+/// Invariants : ceux de Personne ; au plus un résultat par code d'UE ; aucun résultat ne
+/// désigne une UE nulle. Règle du zéro : aucune opération spéciale n'est écrite.
 class Etudiant : public Personne {
 public:
-    /// @throws std::invalid_argument si le matricule, le nom ou le prénom est vide
+    /// @throws std::invalid_argument si le nom ou le prénom est vide
     explicit Etudiant(Identite identite);
 
     /// Étudiant et ses premiers résultats (un résultat en double remplace le précédent).
@@ -39,29 +41,36 @@ public:
 
     [[nodiscard]] const Matricule& matricule() const { return matricule_; }
     [[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
-    // nom(), prenom(), nomComplet() : hérités de Personne
 
     /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
     /// L'étudiant partage l'UE (paramètre puits).
+    /// Garantie : forte.
     /// @throws std::invalid_argument si ue est nul
     void enregistrerResultat(std::shared_ptr<const UE> ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
+    [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }
+
+    /// Moyenne pondérée par les coefficients des UE.
+    /// @pre aDesResultats()
+    [[nodiscard]] double moyenne() const;
+
+    /// Somme des crédits des UE validées.
+    [[nodiscard]] int creditsObtenus() const;
+
+    /// Somme des crédits de toutes les UE présentes dans les résultats.
+    [[nodiscard]] int creditsInscrits() const;
+
+    /// @pre aDesResultats()
+    [[nodiscard]] Mention mention() const;
+
     /// Résultat dont la note est la plus haute (le premier en cas d'égalité).
     /// @pre aDesResultats()
     [[nodiscard]] const ResultatUE& meilleurResultat() const;
-
-    [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }
-
-    /// @pre aDesResultats()
-    [[nodiscard]] double moyenne() const;
-    [[nodiscard]] int creditsObtenus() const;
-    [[nodiscard]] int creditsInscrits() const;
-    /// @pre aDesResultats()
-    [[nodiscard]] Mention mention() const;
 
 private:
     Matricule matricule_;
     std::vector<ResultatUE> resultats_;
 };
+
 } // namespace uin

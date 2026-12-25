@@ -11,14 +11,16 @@ namespace uin {
 
 /// Unité d'enseignement.
 /// Invariants : code et intitulé non vides ; credits() > 0 ; coefficient() > 0 ;
-///               un mode d'évaluation est toujours présent.
-/// Objet valeur immuable ; son mode d'évaluation, lui aussi immuable, est partagé entre les copies.
+///              un mode d'évaluation est toujours présent.
+/// Objet valeur immuable ; son mode d'évaluation, lui aussi immuable, est partagé entre les
+/// copies.
 class UE {
 public:
     /// @param evaluation mode d'évaluation ; s'il est nul, l'UE est évaluée par un examen seul
     /// @throws std::invalid_argument si un invariant n'est pas respecté
     UE(std::string code, std::string intitule, int credits, double coefficient,
        std::shared_ptr<const ModeEvaluation> evaluation = nullptr);
+
     /// UE évaluée par un examen seul, de coefficient égal au nombre de crédits.
     UE(std::string code, std::string intitule, int credits);
 

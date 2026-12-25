@@ -3,8 +3,10 @@
 #include "uincampus/regles.hpp"
 
 #include <compare>
+#include <expected>
 #include <format>
 #include <iosfwd>
+#include <string>
 
 namespace uin {
 
@@ -15,7 +17,12 @@ public:
     /// @throws std::invalid_argument si la valeur est hors de [noteMin ; noteMax]
     explicit Note(double valeur);
 
-    /// @throws std::invalid_argument si le barème ou la note obtenue sont invalides
+    /// Version sans exception du constructeur : la note, ou le message d'erreur.
+    [[nodiscard]] static std::expected<Note, std::string> essayer(double valeur);
+
+    /// Construit une note sur 20 à partir d'une note sur un autre barème (ex. 45 sur 60 → 15).
+    /// @throws std::invalid_argument si le barème n'est pas strictement positif
+    ///         ou si la note obtenue est hors de [noteMin ; noteMax]
     [[nodiscard]] static Note depuisBareme(double valeur, double bareme);
 
     [[nodiscard]] double valeur() const { return valeur_; }
@@ -33,6 +40,7 @@ private:
 };
 
 namespace litteraux {
+
 /// 14.5_note, 16_note. @throws std::invalid_argument si la valeur est hors barème.
 [[nodiscard]] Note operator""_note(long double valeur);
 [[nodiscard]] Note operator""_note(unsigned long long valeur);
@@ -41,7 +49,7 @@ namespace litteraux {
 
 } // namespace uin
 
-/// Affichage avec std::format / std::print : accepte les spécifications de double ({:.2f}, {:>6}…).
+/// Affichage avec std::format / std::print : accepte les spécifications de double ({:.2f}…).
 template <> struct std::formatter<uin::Note> : std::formatter<double> {
     auto format(const uin::Note& note, std::format_context& ctx) const
     {

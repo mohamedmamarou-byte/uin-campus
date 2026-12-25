@@ -8,20 +8,6 @@
 
 namespace uin {
 
-void Etudiant::enregistrerResultat(std::shared_ptr<const UE> ue, Note note)
-{
-    if (!ue) {
-        throw std::invalid_argument("Etudiant::enregistrerResultat : UE absente");
-    }
-    for (ResultatUE& resultat : resultats_) {
-        if (resultat.ue->code() == ue->code()) {
-            resultat.note = note;
-            return;
-        }
-    }
-    resultats_.push_back(ResultatUE{.ue = std::move(ue), .note = note});
-}
-
 Etudiant::Etudiant(Identite identite)
     : Personne{EtatCivil{.nom = std::move(identite.nom), .prenom = std::move(identite.prenom)}},
       matricule_{std::move(identite.matricule)}
@@ -37,9 +23,24 @@ Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultat
     }
 }
 
+void Etudiant::enregistrerResultat(std::shared_ptr<const UE> ue, Note note)
+{
+    if (!ue) {
+        throw std::invalid_argument("Etudiant::enregistrerResultat : UE absente");
+    }
+    for (ResultatUE& resultat : resultats_) {
+        if (resultat.ue->code() == ue->code()) {
+            resultat.note = note; // l'invariant « un résultat par UE » est préservé
+            return;
+        }
+    }
+    resultats_.push_back(ResultatUE{.ue = std::move(ue), .note = note});
+}
+
 double Etudiant::moyenne() const
 {
     assert(aDesResultats() && "Etudiant::moyenne() : aucun résultat");
+
     double sommePonderee{0.0};
     double sommeCoefficients{0.0};
     for (const auto& [ue, note] : resultats_) {

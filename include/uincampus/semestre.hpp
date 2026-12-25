@@ -20,7 +20,8 @@ public:
     [[nodiscard]] const std::string& libelle() const { return libelle_; }
 
     /// Ajoute une UE au programme et renvoie l'UE partagée.
-    /// @throws std::invalid_argument si une UE de même code existe déjà
+    /// Garantie : forte.
+    /// @throws ConflitDonnees si une UE de même code existe déjà
     std::shared_ptr<const UE> ajouterUE(UE ue);
 
     /// UE de ce code, ou nullptr.
@@ -33,4 +34,5 @@ private:
     std::string libelle_;
     std::vector<std::shared_ptr<const UE>> ues_;
 };
+
 } // namespace uin
