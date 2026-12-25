@@ -1,0 +1,49 @@
+#pragma once
+
+#include <string>
+#include <string_view>
+
+namespace uin {
+
+/// Matricule d'étudiant au format PREFIXE-AAAA-NNN (ex. UIN-2026-001).
+/// Invariant : estValide(texte()).
+class Matricule {
+public:
+    class Generateur; // classe imbriquée, définie plus bas
+
+    static constexpr std::string_view prefixe = "UIN"; // constante de classe
+    static constexpr int numeroMax = 999;
+
+    /// @throws std::invalid_argument si le format est invalide
+    explicit Matricule(std::string texte);
+
+    /// Vérifie le format sans construire de matricule.
+    [[nodiscard]] static bool estValide(std::string_view texte);
+
+    [[nodiscard]] const std::string& texte() const { return texte_; }
+    [[nodiscard]] int annee() const;
+    [[nodiscard]] int numero() const;
+
+private:
+    std::string texte_;
+};
+
+/// Attribue des matricules consécutifs pour une année d'inscription.
+/// Invariant : 0 <= dernierNumero() <= Matricule::numeroMax.
+class Matricule::Generateur {
+public:
+    /// @param dernierNumero numéro déjà attribué (pour reprendre une numérotation)
+    /// @throws std::invalid_argument si l'année ou le numéro sont invalides
+    explicit Generateur(int annee, int dernierNumero = 0);
+    /// @throws std::length_error si tous les numéros de l'année sont épuisés
+    [[nodiscard]] Matricule suivant();
+
+    [[nodiscard]] int annee() const { return annee_; }
+    [[nodiscard]] int dernierNumero() const { return dernierNumero_; }
+
+private:
+    int annee_;
+    int dernierNumero_;
+};
+
+} // namespace uin
