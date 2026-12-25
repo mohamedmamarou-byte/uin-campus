@@ -11,29 +11,29 @@ struct EtatCivil {
     std::string prenom;
 };
 
-/// Classe de base de toutes les personnes de l'université.
+/// Classe de base abstraite de toutes les personnes de l'université.
 /// Invariants : nom et prénom non vides.
-/// Ne s'instancie pas seule : constructeurs et destructeur protégés (Core Guidelines C. 35).
 class Personne {
 public:
+    virtual ~Personne() = default; // public et virtuel (C.35)
+
     [[nodiscard]] const std::string& nom() const { return etatCivil_.nom; }
     [[nodiscard]] const std::string& prenom() const { return etatCivil_.prenom; }
 
-    /// « Prénom Nom ».
-    [[nodiscard]] std::string nomComplet() const;
+    /// « Prénom Nom » ; les classes dérivées peuvent ajouter un titre.
+    [[nodiscard]] virtual std::string nomComplet() const;
+
+    /// Statut dans l'université (« Étudiant », « Enseignant »…).
+    [[nodiscard]] virtual std::string_view statut() const = 0;
 
 protected:
-    /// @throws std::invalid_argument si le nom ou le prénom est vide
     explicit Personne(EtatCivil etatCivil);
 
-    ~Personne() = default;               // protégé, non virtuel
-    Personne(const Personne&) = default; // protégés : pas de découpage
+    Personne(const Personne&) = default; // protégées : pas de découpage (C.67)
     Personne& operator=(const Personne&) = default;
     Personne(Personne&&) noexcept = default;
     Personne& operator=(Personne&&) noexcept = default;
 
-    /// Utilitaire pour les classes dérivées.
-    /// @throws std::invalid_argument si la valeur est vide ou ne contient que des espaces
     static void verifierNonVide(std::string_view valeur, std::string_view description);
 
 private:

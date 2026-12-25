@@ -8,6 +8,7 @@
 #include "uincampus/calculs.hpp"
 #include "uincampus/enseignant.hpp"
 #include "uincampus/etudiant.hpp"
+#include "uincampus/evaluation.hpp"
 #include "uincampus/matricule.hpp"
 #include "uincampus/note.hpp"
 #include "uincampus/personne.hpp"

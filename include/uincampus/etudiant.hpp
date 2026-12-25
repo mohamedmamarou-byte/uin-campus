@@ -37,6 +37,7 @@ public:
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
     [[nodiscard]] const Matricule& matricule() const { return matricule_; }
+    [[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
     // nom(), prenom(), nomComplet() : hérités de Personne
 
     /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
